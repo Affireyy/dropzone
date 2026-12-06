@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Dropzone - Private{% endblock %}
+{% block body %}
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Dropzone <span class="tag">Private</span></div>
+    <form class="inline" method="post" action="{{ url_for('logout', csrf=csrf()) }}">
+      <button class="btn quiet small" type="submit">Sign out</button>
+    </form>
+  </header>
+
+  {% for cat, m in get_flashed_messages(with_categories=true) %}
+  <div class="msg {{ 'err' if cat == 'err' else '' }}" role="status">{{ m }}</div>
+  {% endfor %}
+
+  <section class="panel upload">
+    <form id="upform" method="post" enctype="multipart/form-data"
+          action="{{ url_for('upload', csrf=csrf()) }}" data-max-mb="{{ max_mb }}">
+      <div id="drop" class="drop">
+        <div>
+          <strong>Upload files</strong>
+          <small><span class="wide">Drop files here or choose them from your device.</span><span class="narrow">Choose files from your device.</span> Up to {{ max_mb }} MB at a time.</small>
+        </div>
+        <button id="pick" class="btn" type="button">Choose files</button>
+      </div>
+      <input id="files" type="file" name="files" multiple hidden>
+      <noscript>
+        <p><input type="file" name="files" multiple> <button class="btn small" type="submit">Upload</button></p>
+      </noscript>
+      <div id="progress" class="progress" hidden>
+        <div class="line"><span id="what"></span><span id="pct"></span></div>
+        <div class="bar"><i id="bar"></i></div>
+      </div>
+      <div id="uperr" class="msg err top-gap" hidden></div>
+    </form>
+    <div class="disk">
+      {{ disk.free|size }} free of {{ disk.total|size }}
+      <div class="bar"><i data-pct="{{ disk.pct }}"></i></div>
+    </div>
+  </section>
+
+  {% set admin = true %}
+  {% include "_list.html" %}
+</div>
+{% endblock %}

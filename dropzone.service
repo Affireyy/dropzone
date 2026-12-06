@@ -1,0 +1,19 @@
+[Unit]
+Description=Dropzone file hosting
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=dropzone
+WorkingDirectory=/opt/dropzone
+ExecStart=/usr/bin/python3 /opt/dropzone/dropzone.py
+Restart=on-failure
+RestartSec=5
+# Keep memory use in check on a 1 GB board
+MemoryMax=300M
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

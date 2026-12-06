@@ -1,0 +1,33 @@
+{# Shared file list. Set `admin` to show the delete button. #}
+<div class="toolbar">
+  <input id="filter" type="search" placeholder="Filter files" aria-label="Filter files" autocomplete="off">
+  <span id="count" class="count">{{ files|length }} file{{ '' if files|length == 1 else 's' }}</span>
+</div>
+
+<section class="panel">
+  {% if files %}
+  <ul class="files">
+    {% for f in files %}
+    <li class="file" data-name="{{ f.name }}">
+      <a class="name" href="{{ url_for('get_file', name=f.name) }}">{{ f.name }}</a>
+      <span class="meta">
+        <span class="size">{{ f.size|size }}</span>
+        <span class="date">{{ f.mtime|date }}</span>
+      </span>
+      <span class="actions">
+        <a class="btn quiet small" href="{{ url_for('get_file', name=f.name) }}">Download</a>
+        {% if admin %}
+        <form class="inline" method="post" data-delete
+              action="{{ url_for('delete', name=f.name, csrf=csrf()) }}">
+          <button class="btn quiet danger small" type="submit">Delete</button>
+        </form>
+        {% endif %}
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+  <div id="nomatch" class="empty" hidden>No files match that filter.</div>
+  {% else %}
+  <div class="empty">{{ 'No files yet. Upload something above.' if admin else 'Nothing here yet.' }}</div>
+  {% endif %}
+</section>

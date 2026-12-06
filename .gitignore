@@ -1,0 +1,4 @@
+dropzone.json
+files/
+__pycache__/
+*.pyc

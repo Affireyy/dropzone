@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Dropzone{% endblock %}
+{% block body %}
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Dropzone</div>
+    <span class="tag">Downloads</span>
+  </header>
+  {% set admin = false %}
+  {% include "_list.html" %}
+</div>
+{% endblock %}
