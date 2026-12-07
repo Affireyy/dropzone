@@ -1,0 +1,7 @@
+{# Logo mark plus wordmark. Usage: {{ brand() }} or {{ brand('Private') }} #}
+{% macro brand(label=none) -%}
+<div class="brand">
+  <img class="logo" src="{{ asset('logo.svg') }}" alt="" width="28" height="28">
+  <span>Dropzone</span>{% if label %} <span class="tag">{{ label }}</span>{% endif %}
+</div>
+{%- endmacro %}

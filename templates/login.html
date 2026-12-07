@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Dropzone - Sign in{% endblock %}
+{% from "_brand.html" import brand %}
 {% block body %}
 <main class="center">
   <header class="top flush">
-    <div class="brand">Dropzone <span class="tag">Private</span></div>
+    {{ brand('Private') }}
   </header>
 
   {% for cat, m in get_flashed_messages(with_categories=true) %}

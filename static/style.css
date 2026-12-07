@@ -71,6 +71,14 @@ a { color: inherit; }
   letter-spacing: -0.01em;
 }
 
+.logo {
+  display: block;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+
 .tag {
   font-size: 12px;
   font-weight: 500;
@@ -265,11 +273,14 @@ form.inline { display: inline; margin: 0; }
   padding: 14vh 20px 40px;
 }
 
+.center .logo { width: 32px; height: 32px; border-radius: 8px; }
+
 .login { padding: 20px; }
 .login label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
 .login .btn { width: 100%; margin-top: 14px; }
 
 .err-page { text-align: center; padding: 18vh 20px; }
+.err-page .logo { width: 48px; height: 48px; border-radius: 12px; margin: 0 auto 18px; }
 .err-page h1 { font-size: 56px; margin: 0; letter-spacing: -0.02em; }
 .err-page p { color: var(--muted); margin: 4px 0 0; }
 

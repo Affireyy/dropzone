@@ -1,3 +1,5 @@
+<img src="static/logo.svg" alt="Dropzone logo" width="72" height="72">
+
 # Dropzone
 
 Tiny private file hosting for low-power boards like the Raspberry Pi 2. One Flask app, one folder of files, two sites:

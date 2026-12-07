@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Dropzone - Private{% endblock %}
+{% from "_brand.html" import brand %}
 {% block body %}
 <div class="wrap">
   <header class="top">
-    <div class="brand">Dropzone <span class="tag">Private</span></div>
+    {{ brand('Private') }}
     <form class="inline" method="post" action="{{ url_for('logout', csrf=csrf()) }}">
       <button class="btn quiet small" type="submit">Sign out</button>
     </form>

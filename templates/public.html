@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Dropzone{% endblock %}
+{% from "_brand.html" import brand %}
 {% block body %}
 <div class="wrap">
   <header class="top">
-    <div class="brand">Dropzone</div>
+    {{ brand() }}
     <span class="tag">Downloads</span>
   </header>
   {% set admin = false %}
